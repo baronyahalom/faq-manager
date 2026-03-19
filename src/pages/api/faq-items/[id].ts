@@ -1,0 +1,64 @@
+import type { APIRoute } from 'astro';
+import { auth } from '@wix/essentials';
+import { items } from '@wix/data';
+
+const FAQ_ITEMS_COLLECTION = '@yahalomb/faq/faq-items';
+
+export const PUT: APIRoute = async ({ params, request }) => {
+  console.log('[API] PUT /api/faq-items/' + params.id);
+  try {
+    const { id } = params;
+    if (!id) {
+      return new Response(JSON.stringify({ error: 'ID is required' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
+    const body = await request.json();
+    const { set, question, answer, order, isPublished } = body;
+
+    const data: { _id: string; [key: string]: unknown } = { _id: id };
+    if (set !== undefined) data.set = set;
+    if (question !== undefined) data.question = question;
+    if (answer !== undefined) data.answer = answer;
+    if (order !== undefined) data.order = order;
+    if (isPublished !== undefined) data.isPublished = isPublished;
+
+    const result = await auth.elevate(items.update)(FAQ_ITEMS_COLLECTION, data);
+
+    return new Response(JSON.stringify(result), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  } catch (err: any) {
+    console.error('[API] PUT /api/faq-items error:', err);
+    return new Response(
+      JSON.stringify({ error: err?.message || 'Failed to update FAQ item' }),
+      { status: 500, headers: { 'Content-Type': 'application/json' } },
+    );
+  }
+};
+
+export const DELETE: APIRoute = async ({ params }) => {
+  console.log('[API] DELETE /api/faq-items/' + params.id);
+  try {
+    const { id } = params;
+    if (!id) {
+      return new Response(JSON.stringify({ error: 'ID is required' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
+    await auth.elevate(items.remove)(FAQ_ITEMS_COLLECTION, id);
+
+    return new Response(null, { status: 204 });
+  } catch (err: any) {
+    console.error('[API] DELETE /api/faq-items error:', err);
+    return new Response(
+      JSON.stringify({ error: err?.message || 'Failed to delete FAQ item' }),
+      { status: 500, headers: { 'Content-Type': 'application/json' } },
+    );
+  }
+};
