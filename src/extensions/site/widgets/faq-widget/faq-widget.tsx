@@ -20,7 +20,7 @@ interface WidgetProps {
 }
 
 const SAMPLE_ITEMS: FaqItemData[] = [
-  { _id: '1', set: '', question: 'How do I get started?', answer: 'Click the button above to begin your journey.', order: 0, isPublished: true },
+  { _id: '1', set: '', question: 'How do I getttt started?', answer: 'Click the button above to begin your journey.', order: 0, isPublished: true },
   { _id: '2', set: '', question: 'Where can I find help?', answer: 'Check our support center or contact us directly.', order: 1, isPublished: true },
   { _id: '3', set: '', question: 'What are the payment options?', answer: 'We accept credit cards, PayPal, and bank transfer.', order: 2, isPublished: true },
 ];
