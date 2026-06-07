@@ -4,7 +4,7 @@ import reactToWebComponent from 'react-to-webcomponent';
 import { window as wixWindow } from '@wix/site-window';
 import { items } from '@wix/data';
 
-const FAQ_ITEMS_COLLECTION = '@yahalomb/faq/faq-items';
+import { faqItemsCollectionId } from '../../../backend/data-collections/faq';
 
 interface FaqItemData {
   _id: string;
@@ -63,7 +63,7 @@ const FaqWidget: FC<WidgetProps> = ({ faqSetId }) => {
       setError(null);
       try {
         const result = await items
-          .query(FAQ_ITEMS_COLLECTION)
+          .query(faqItemsCollectionId)
           .eq('set', faqSetId)
           .eq('isPublished', true)
           .ascending('order')

@@ -2,15 +2,14 @@ import type {APIRoute} from 'astro';
 import {auth} from '@wix/essentials';
 import {items} from '@wix/data';
 
-const FAQ_SETS_COLLECTION = '@yahalomb/faq/faq-sets';
-const FAQ_ITEMS_COLLECTION = '@yahalomb/faq/faq-items';
+import {faqItemsCollectionId, faqSetsCollectionId} from '../../extensions/backend/data-collections/faq';
 
 export const GET: APIRoute = async () => {
     console.log('[API] GET /api/faq-sets');
     try {
       const [setsResult, itemsResult] = await Promise.all([
-        auth.elevate(items.query)(FAQ_SETS_COLLECTION).limit(1000).find(),
-        auth.elevate(items.query)(FAQ_ITEMS_COLLECTION).limit(1000).find(),
+        auth.elevate(items.query)(faqSetsCollectionId).limit(1000).find(),
+        auth.elevate(items.query)(faqItemsCollectionId).limit(1000).find(),
       ]);
   
       const sets = Array.isArray(setsResult)
@@ -55,7 +54,7 @@ export const GET: APIRoute = async () => {
         );
       }
   
-      const result = await auth.elevate(items.insert)(FAQ_SETS_COLLECTION, {
+      const result = await auth.elevate(items.insert)(faqSetsCollectionId, {
         name: name.trim(),
       });
   
