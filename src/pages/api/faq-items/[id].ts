@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { auth } from '@wix/essentials';
 import { items } from '@wix/data';
-import { FAQ_ITEMS_COLLECTION } from '../../../consts';
+import { faqItemsCollectionId } from '../../../extensions/backend/data-collections/faq';
 
 export const PUT: APIRoute = async ({ params, request }) => {
   try {
@@ -23,7 +23,7 @@ export const PUT: APIRoute = async ({ params, request }) => {
     if (order !== undefined) data.order = order;
     if (isPublished !== undefined) data.isPublished = isPublished;
 
-    const result = await auth.elevate(items.update)(FAQ_ITEMS_COLLECTION, data);
+    const result = await auth.elevate(items.update)(faqItemsCollectionId, data);
 
     return new Response(JSON.stringify(result), {
       status: 200,
@@ -47,7 +47,7 @@ export const DELETE: APIRoute = async ({ params }) => {
       });
     }
 
-    await auth.elevate(items.remove)(FAQ_ITEMS_COLLECTION, id);
+    await auth.elevate(items.remove)(faqItemsCollectionId, id);
 
     return new Response(null, { status: 204 });
   } catch (err: any) {

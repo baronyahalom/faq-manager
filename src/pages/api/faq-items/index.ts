@@ -1,12 +1,12 @@
 import type { APIRoute } from 'astro';
 import { auth } from '@wix/essentials';
 import { items } from '@wix/data';
-import { FAQ_ITEMS_COLLECTION } from '../../../consts';
+import { faqItemsCollectionId } from '../../../extensions/backend/data-collections/faq';
 
 export const GET: APIRoute = async ({ request }) => {
   const url = new URL(request.url);
   try {
-    let query = auth.elevate(items.query)(FAQ_ITEMS_COLLECTION).limit(1000);
+    let query = auth.elevate(items.query)(faqItemsCollectionId).limit(1000);
 
     const setId = url.searchParams.get('set');
     if (setId) {
@@ -50,7 +50,7 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     const safeQuestion = typeof question === 'string' ? question.trim() : '';
-    const result = await auth.elevate(items.insert)(FAQ_ITEMS_COLLECTION, {
+    const result = await auth.elevate(items.insert)(faqItemsCollectionId, {
       set,
       question: safeQuestion,
       answer: answer || '',

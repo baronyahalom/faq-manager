@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom';
 import reactToWebComponent from 'react-to-webcomponent';
 import { window as wixWindow } from '@wix/site-window';
 import { items } from '@wix/data';
-import { FAQ_ITEMS_COLLECTION } from '../../../../consts';
+import { faqItemsCollectionId } from '../../../backend/data-collections/faq';
 
 interface FaqItemData {
   _id: string;
@@ -19,7 +19,7 @@ interface WidgetProps {
 }
 
 const SAMPLE_ITEMS: FaqItemData[] = [
-  { _id: '1', set: '', question: 'How do I get started?', answer: 'Click the button above to begin your journey.', order: 0, isPublished: true },
+  { _id: '1', set: '', question: 'How do I getttt started?', answer: 'Click the button above to begin your journey.', order: 0, isPublished: true },
   { _id: '2', set: '', question: 'Where can I find help?', answer: 'Check our support center or contact us directly.', order: 1, isPublished: true },
   { _id: '3', set: '', question: 'What are the payment options?', answer: 'We accept credit cards, PayPal, and bank transfer.', order: 2, isPublished: true },
 ];
@@ -62,7 +62,7 @@ const FaqWidget: FC<WidgetProps> = ({ faqSetId }) => {
       setError(null);
       try {
         const result = await items
-          .query(FAQ_ITEMS_COLLECTION)
+          .query(faqItemsCollectionId)
           .eq('set', faqSetId)
           .eq('isPublished', true)
           .ascending('order')

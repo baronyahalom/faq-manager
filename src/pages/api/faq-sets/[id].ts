@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { auth } from '@wix/essentials';
 import { items } from '@wix/data';
-import { FAQ_SETS_COLLECTION, FAQ_ITEMS_COLLECTION } from '../../../consts';
+import { faqItemsCollectionId, faqSetsCollectionId } from '../../../extensions/backend/data-collections/faq';
 
 export const PUT: APIRoute = async ({ params, request }) => {
   try {
@@ -23,7 +23,7 @@ export const PUT: APIRoute = async ({ params, request }) => {
       );
     }
 
-    const result = await auth.elevate(items.update)(FAQ_SETS_COLLECTION, {
+    const result = await auth.elevate(items.update)(faqSetsCollectionId, {
       _id: id,
       name: name.trim(),
     });
@@ -52,7 +52,7 @@ export const DELETE: APIRoute = async ({ params }) => {
     }
 
     const childItems = await auth
-      .elevate(items.query)(FAQ_ITEMS_COLLECTION)
+      .elevate(items.query)(faqItemsCollectionId)
       .eq('set', id)
       .limit(1000)
       .find();
@@ -63,10 +63,10 @@ export const DELETE: APIRoute = async ({ params }) => {
 
     if (children.length > 0) {
       const childIds = children.map((c: any) => c._id as string);
-      await auth.elevate(items.bulkRemove)(FAQ_ITEMS_COLLECTION, childIds);
+      await auth.elevate(items.bulkRemove)(faqItemsCollectionId, childIds);
     }
 
-    await auth.elevate(items.remove)(FAQ_SETS_COLLECTION, id);
+    await auth.elevate(items.remove)(faqSetsCollectionId, id);
 
     return new Response(null, { status: 204 });
   } catch (err: any) {
