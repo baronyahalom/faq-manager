@@ -3,8 +3,7 @@ import ReactDOM from 'react-dom';
 import reactToWebComponent from 'react-to-webcomponent';
 import { window as wixWindow } from '@wix/site-window';
 import { items } from '@wix/data';
-
-const FAQ_ITEMS_COLLECTION = '@yahalomb/faq/faq-items';
+import { FAQ_ITEMS_COLLECTION } from '../../../../consts';
 
 interface FaqItemData {
   _id: string;

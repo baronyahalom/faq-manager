@@ -12,7 +12,7 @@ import {
   Divider,
 } from '@wix/design-system';
 import { Add } from '@wix/wix-ui-icons-common';
-import type { FaqSet, FaqFormItem } from './types';
+import type { FaqSet, FaqFormItem } from '../../../../types';
 import FaqItemRow from './faq-item-row';
 
 interface FaqSetModalProps {
@@ -58,10 +58,10 @@ const FaqSetModal: FC<FaqSetModalProps> = ({
     const normalizedItems =
       initialItems.length > 0
         ? initialItems.map((item) => ({
-            ...item,
-            _isNew: item._isNew ?? false,
-            _isDeleted: false,
-          }))
+          ...item,
+          _isNew: item._isNew ?? false,
+          _isDeleted: false,
+        }))
         : [createEmptyItem(0)];
 
     if (editingSet) {

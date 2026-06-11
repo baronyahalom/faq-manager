@@ -16,10 +16,10 @@ import {
 import { Add, Edit, Delete } from '@wix/wix-ui-icons-common';
 import '@wix/design-system/styles.global.css';
 import { useEffect } from 'react';
-import type { FaqSet, FaqItem, FaqFormItem } from './types';
+import type { FaqSet, FaqItem, FaqFormItem } from '../../../../types';
 import FaqSetModal from './faq-set-modal';
 import DeleteModal from './delete-modal';
-import {httpClient} from '@wix/essentials';
+import { httpClient } from '@wix/essentials';
 
 const BASE_URL = new URL(import.meta.url).origin;
 
@@ -29,14 +29,13 @@ const DashboardPage: FC = () => {
   const [faqSets, setFaqSets] = useState<FaqSet[]>([]);
   const [itemCounts, setItemCounts] = useState<Record<string, number>>({});
   const [editingItems, setEditingItems] = useState<FaqFormItem[]>([]);
-  const [loadingItems, setLoadingItems] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingSet, setEditingSet] = useState<FaqSet | null>(null);
 
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deletingSet, setDeletingSet] = useState<FaqSet | null>(null);
 
- 
+
 
   const filteredSets = useMemo(() => {
     if (!searchTerm.trim()) return faqSets;
@@ -45,7 +44,7 @@ const DashboardPage: FC = () => {
   }, [faqSets, searchTerm]);
 
 
-  const fetchData = useCallback(async ()=> {
+  const fetchData = useCallback(async () => {
     setLoading(true);
     try {
       const res = await httpClient.fetchWithAuth(`${BASE_URL}/api/faq-sets`);
@@ -63,8 +62,7 @@ const DashboardPage: FC = () => {
     fetchData();
   }, [fetchData]);
 
-  const fetchItemsForSet = useCallback (async (set: FaqSet) => {
-    setLoadingItems(true);
+  const fetchItemsForSet = useCallback(async (set: FaqSet) => {
     try {
       const res = await httpClient.fetchWithAuth(`${BASE_URL}/api/faq-items?set=${set._id}`);
       const data = await res.json();
@@ -83,8 +81,6 @@ const DashboardPage: FC = () => {
     } catch (err) {
       console.error('Failed to fetch FAQ items:', err);
       return [];
-    } finally {
-      setLoadingItems(false);
     }
   }, []);
 
@@ -96,11 +92,11 @@ const DashboardPage: FC = () => {
 
   const handleOpenEdit = useCallback(async (set: FaqSet) => {
     setEditingSet(set);
-    setModalOpen(true); 
-    
+    setModalOpen(true);
+
     const items = await fetchItemsForSet(set);
     setEditingItems(items);
-  }, [fetchItemsForSet ]);
+  }, [fetchItemsForSet]);
 
 
 
@@ -123,10 +119,10 @@ const DashboardPage: FC = () => {
   const handleSave = useCallback(
     async (setName: string, items: FaqFormItem[]) => {
       const trimmedName = setName.trim();
-      if(!trimmedName) return;
+      if (!trimmedName) return;
       let setId = editingSet?._id;
-      try{
-        if(setId){
+      try {
+        if (setId) {
           await httpClient.fetchWithAuth(
             `${BASE_URL}/api/faq-sets/${setId}`,
             {
@@ -147,8 +143,8 @@ const DashboardPage: FC = () => {
         }
         const activeItems = items.filter((item) => !item._isDeleted);
         const deletedItems = items.filter((i) => i._isDeleted && !i._isNew);
-        const requests : Promise<Response>[] = [];
-        for(const item of deletedItems){
+        const requests: Promise<Response>[] = [];
+        for (const item of deletedItems) {
           requests.push(httpClient.fetchWithAuth(
             `${BASE_URL}/api/faq-items/${item._id}`,
             {
@@ -156,16 +152,16 @@ const DashboardPage: FC = () => {
             }
           ));
         }
-        for(let index =0; index < activeItems.length; index++){
+        for (let index = 0; index < activeItems.length; index++) {
           const item = activeItems[index];
           const payload = {
             set: setId,
-            question : item.question,
+            question: item.question,
             answer: item.answer,
             order: index,
-            isPublished : item.isPublished,
+            isPublished: item.isPublished,
           };
-          if(item._isNew){
+          if (item._isNew) {
             requests.push(httpClient.fetchWithAuth(
               `${BASE_URL}/api/faq-items`,
               {
@@ -184,17 +180,17 @@ const DashboardPage: FC = () => {
           }
         }
         await Promise.all(requests);
-      handleCloseModal();
-      await fetchData();
-    } catch (err) {
-      console.error('Failed to save FAQ set:', err);
-    }
-  }, [editingSet, handleCloseModal, fetchData]);
-  
+        handleCloseModal();
+        await fetchData();
+      } catch (err) {
+        console.error('Failed to save FAQ set:', err);
+      }
+    }, [editingSet, handleCloseModal, fetchData]);
+
 
   const handleConfirmDelete = useCallback(async () => {
     if (!deletingSet?._id) return;
-  
+
     try {
       await httpClient.fetchWithAuth(
         `${BASE_URL}/api/faq-sets/${deletingSet._id}`,
@@ -202,7 +198,7 @@ const DashboardPage: FC = () => {
           method: 'DELETE',
         }
       );
-  
+
       handleCloseDelete();
       await fetchData();
     } catch (err) {
@@ -295,37 +291,37 @@ const DashboardPage: FC = () => {
     <WixDesignSystemProvider features={{ newColorsBranding: true }}>
       <Page>
         <Page.Header title="FAQ Manager" />
-          <Page.Content>
-            {loading ? (
-              <Box align="center" padding="60px">
-                <Text size="small">Loading...</Text>
-              </Box>
-            ) : (
-              <Card>
-                <Table
-                  data={filteredSets}
-                  columns={columns}
-                  rowVerticalPadding="medium"
-                >
-                  {renderToolbar()}
-                  <Table.Content />
-                  {filteredSets.length === 0 && (
-                    <Table.EmptyState>{renderEmptyState()}</Table.EmptyState>
-                  )}
-                </Table>
-              </Card>
-            )}
-  </Page.Content>
+        <Page.Content>
+          {loading ? (
+            <Box align="center" padding="60px">
+              <Text size="small">Loading...</Text>
+            </Box>
+          ) : (
+            <Card>
+              <Table
+                data={filteredSets}
+                columns={columns}
+                rowVerticalPadding="medium"
+              >
+                {renderToolbar()}
+                <Table.Content />
+                {filteredSets.length === 0 && (
+                  <Table.EmptyState>{renderEmptyState()}</Table.EmptyState>
+                )}
+              </Table>
+            </Card>
+          )}
+        </Page.Content>
       </Page>
 
       <FaqSetModal
-          isOpen={modalOpen}
-          editingSet={editingSet}
-          initialItems={editingItems}
-          existingSetNames={faqSets.map((s) => s.name)}
-          onSave={handleSave}
-          onClose={handleCloseModal}
-        />
+        isOpen={modalOpen}
+        editingSet={editingSet}
+        initialItems={editingItems}
+        existingSetNames={faqSets.map((s) => s.name)}
+        onSave={handleSave}
+        onClose={handleCloseModal}
+      />
 
       <DeleteModal
         isOpen={deleteOpen}
