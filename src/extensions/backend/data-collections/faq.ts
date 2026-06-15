@@ -1,14 +1,14 @@
 import type { DataCollection } from '@wix/astro/builders';
 
 /** Dev Center → app → ⋮ → View ID & keys → Namespace (same app as this Data Collections extension). */
-export const dataCollectionNamespace = '@yahalomb/faq';
+import { namespace } from '../../../../wix.config.json';
 
 export const sets = 'faq-sets';
 export const items = 'faq-items';
 
 /** Full Wix Data collection ids for API / @wix/data (namespace + idSuffix from this file). */
-export const faqSetsCollectionId = `${dataCollectionNamespace}/${sets}`;
-export const faqItemsCollectionId = `${dataCollectionNamespace}/${items}`;
+export const faqSetsCollectionId = `${namespace}/${sets}`;
+export const faqItemsCollectionId = `${namespace}/${items}`;
 
 export default [{
   idSuffix: sets,

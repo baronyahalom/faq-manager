@@ -3,7 +3,6 @@ import ReactDOM from 'react-dom';
 import reactToWebComponent from 'react-to-webcomponent';
 import { window as wixWindow } from '@wix/site-window';
 import { items } from '@wix/data';
-
 import { faqItemsCollectionId } from '../../../backend/data-collections/faq';
 
 interface FaqItemData {

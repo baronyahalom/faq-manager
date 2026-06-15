@@ -1,11 +1,9 @@
 import type { APIRoute } from 'astro';
 import { auth } from '@wix/essentials';
 import { items } from '@wix/data';
-
 import { faqItemsCollectionId } from '../../../extensions/backend/data-collections/faq';
 
 export const PUT: APIRoute = async ({ params, request }) => {
-  console.log('[API] PUT /api/faq-items/' + params.id);
   try {
     const { id } = params;
     if (!id) {
@@ -17,8 +15,8 @@ export const PUT: APIRoute = async ({ params, request }) => {
 
     const body = await request.json();
     const { set, question, answer, order, isPublished } = body;
+    const data: { _id: string;[key: string]: unknown } = { _id: id };
 
-    const data: { _id: string; [key: string]: unknown } = { _id: id };
     if (set !== undefined) data.set = set;
     if (question !== undefined) data.question = question;
     if (answer !== undefined) data.answer = answer;
@@ -32,7 +30,6 @@ export const PUT: APIRoute = async ({ params, request }) => {
       headers: { 'Content-Type': 'application/json' },
     });
   } catch (err: any) {
-    console.error('[API] PUT /api/faq-items error:', err);
     return new Response(
       JSON.stringify({ error: err?.message || 'Failed to update FAQ item' }),
       { status: 500, headers: { 'Content-Type': 'application/json' } },
@@ -41,7 +38,6 @@ export const PUT: APIRoute = async ({ params, request }) => {
 };
 
 export const DELETE: APIRoute = async ({ params }) => {
-  console.log('[API] DELETE /api/faq-items/' + params.id);
   try {
     const { id } = params;
     if (!id) {
@@ -55,7 +51,6 @@ export const DELETE: APIRoute = async ({ params }) => {
 
     return new Response(null, { status: 204 });
   } catch (err: any) {
-    console.error('[API] DELETE /api/faq-items error:', err);
     return new Response(
       JSON.stringify({ error: err?.message || 'Failed to delete FAQ item' }),
       { status: 500, headers: { 'Content-Type': 'application/json' } },

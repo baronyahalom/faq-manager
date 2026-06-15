@@ -1,5 +1,4 @@
 import { extensions } from '@wix/astro/builders';
-
 import faqCollection from './faq';
 
 export default extensions.dataCollections({

@@ -20,7 +20,6 @@ export default extensions.customElement({
       thumbnailUrl: '{{BASE_URL}}/faq-widget-thumbnail.png',
     },
   ],
-  
   tagName: 'faq-widget',
   element: './extensions/site/widgets/faq-widget/faq-widget.tsx',
   settings: './extensions/site/widgets/faq-widget/faq-widget.panel.tsx',

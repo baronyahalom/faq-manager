@@ -1,12 +1,10 @@
 import type { APIRoute } from 'astro';
 import { auth } from '@wix/essentials';
 import { items } from '@wix/data';
-
-import { faqItemsCollectionId } from '../../extensions/backend/data-collections/faq';
+import { faqItemsCollectionId } from '../../../extensions/backend/data-collections/faq';
 
 export const GET: APIRoute = async ({ request }) => {
   const url = new URL(request.url);
-  console.log('[API] GET /api/faq-items' + (url.search || ''));
   try {
     let query = auth.elevate(items.query)(faqItemsCollectionId).limit(1000);
 
@@ -32,7 +30,6 @@ export const GET: APIRoute = async ({ request }) => {
       headers: { 'Content-Type': 'application/json' },
     });
   } catch (err: any) {
-    console.error('[API] GET /api/faq-items error:', err);
     return new Response(
       JSON.stringify({ error: err?.message || 'Failed to fetch FAQ items' }),
       { status: 500, headers: { 'Content-Type': 'application/json' } },
@@ -41,7 +38,6 @@ export const GET: APIRoute = async ({ request }) => {
 };
 
 export const POST: APIRoute = async ({ request }) => {
-  console.log('[API] POST /api/faq-items');
   try {
     const body = await request.json();
     const { set, question, answer, order, isPublished } = body;
@@ -52,8 +48,8 @@ export const POST: APIRoute = async ({ request }) => {
         { status: 400, headers: { 'Content-Type': 'application/json' } },
       );
     }
-    const safeQuestion = typeof question === 'string' ? question.trim() : '';
 
+    const safeQuestion = typeof question === 'string' ? question.trim() : '';
     const result = await auth.elevate(items.insert)(faqItemsCollectionId, {
       set,
       question: safeQuestion,
@@ -67,7 +63,6 @@ export const POST: APIRoute = async ({ request }) => {
       headers: { 'Content-Type': 'application/json' },
     });
   } catch (err: any) {
-    console.error('[API] POST /api/faq-items error:', err);
     return new Response(
       JSON.stringify({ error: err?.message || 'Failed to create FAQ item' }),
       { status: 500, headers: { 'Content-Type': 'application/json' } },

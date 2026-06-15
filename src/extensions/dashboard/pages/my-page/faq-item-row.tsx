@@ -10,7 +10,7 @@ import {
   Divider,
 } from '@wix/design-system';
 import { Move, Delete, ChevronDown, ChevronUp } from '@wix/wix-ui-icons-common';
-import type { FaqFormItem } from './types';
+import type { FaqFormItem } from '../../../../types';
 
 interface FaqItemRowProps {
   item: FaqFormItem;

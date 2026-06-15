@@ -1,11 +1,9 @@
 import type { APIRoute } from 'astro';
 import { auth } from '@wix/essentials';
 import { items } from '@wix/data';
-
 import { faqItemsCollectionId, faqSetsCollectionId } from '../../../extensions/backend/data-collections/faq';
 
 export const PUT: APIRoute = async ({ params, request }) => {
-  console.log('[API] PUT /api/faq-sets/' + params.id);
   try {
     const { id } = params;
     if (!id) {
@@ -44,7 +42,6 @@ export const PUT: APIRoute = async ({ params, request }) => {
 };
 
 export const DELETE: APIRoute = async ({ params }) => {
-  console.log('[API] DELETE /api/faq-sets/' + params.id);
   try {
     const { id } = params;
     if (!id) {
